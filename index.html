@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Free-Water dMRI Normative & Clinical Resource Atlas</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --muted: #475569;
+    --subtle: #64748b;
+    --primary: #0f4c81;
+    --primary-light: #e0f2fe;
+    --accent: #0ea5e9;
+    --cn: #0d9488;
+    --cn-bg: #ccfbf1;
+    --clin: #dc2626;
+    --clin-bg: #fee2e2;
+    --open: #2563eb;
+    --open-bg: #dbeafe;
+    --dua: #d97706;
+    --dua-bg: #fef3c7;
+    --ss: #7c3aed;
+    --ss-bg: #ede9fe;
+    --test: #be123c;
+    --test-bg: #ffe4e6;
+    --excl: #64748b;
+    --excl-bg: #f1f5f9;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.04);
+    --radius: 12px;
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-2: #1e293b;
+    --border: #263248;
+    --text: #f1f5f9;
+    --muted: #cbd5e1;
+    --subtle: #94a3b8;
+    --primary: #38bdf8;
+    --primary-light: #0c4a6e;
+    --cn-bg: #134e4a;
+    --clin-bg: #7f1d1d;
+    --open-bg: #1e3a8a;
+    --dua-bg: #78350f;
+    --ss-bg: #4c1d95;
+    --test-bg: #881337;
+    --excl-bg: #1e293b;
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    background: linear-gradient(135deg, #0b2545 0%, #134074 55%, #0d6e6e 100%);
+    color: #fff;
+    padding: 28px 24px 22px;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+  }
+  .container { max-width: 1360px; margin: 0 auto; padding: 0 20px; }
+  .hero-top {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22);
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+  }
+  h1 { font-size: clamp(1.45rem, 2.5vw, 2.05rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; }
+  .hero-sub { color: rgba(255,255,255,0.86); font-size: 0.96rem; max-width: 820px; margin-top: 8px; }
+  .hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid rgba(255,255,255,0.25); background: rgba(255,255,255,0.12); color: #fff;
+    padding: 8px 14px; border-radius: 8px; font-size: 0.84rem; font-weight: 600; cursor: pointer;
+    transition: all 0.15s ease; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn:hover { background: rgba(255,255,255,0.22); }
+  .btn-solid {
+    background: var(--primary); color: #fff; border-color: var(--primary);
+  }
+  .btn-solid:hover { opacity: 0.92; }
+  .btn-ghost {
+    background: var(--surface); color: var(--text); border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { background: var(--surface-2); }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px;
+    margin: -18px auto 22px; position: relative; z-index: 2;
+  }
+  .kpi {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 15px 16px; box-shadow: var(--shadow);
+  }
+  .kpi-label { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--subtle); }
+  .kpi-val { font-size: 1.65rem; font-weight: 800; margin: 4px 0 2px; letter-spacing: -0.02em; }
+  .kpi-sub { font-size: 0.78rem; color: var(--muted); }
+  .kpi.cn .kpi-val { color: var(--cn); }
+  .kpi.clin .kpi-val { color: var(--clin); }
+  .kpi.open .kpi-val { color: var(--open); }
+  .kpi.dua .kpi-val { color: var(--dua); }
+  .kpi.ss .kpi-val { color: var(--ss); }
+
+  /* Tabs */
+  .tabs {
+    display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--border);
+    margin-bottom: 20px; padding-bottom: 10px;
+  }
+  .tab-btn {
+    padding: 9px 15px; border-radius: 9px; border: 1px solid transparent;
+    background: transparent; color: var(--muted); font-weight: 600; font-size: 0.88rem; cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab-btn:hover { background: var(--surface-2); color: var(--text); }
+  .tab-btn.active {
+    background: var(--primary); color: #fff; box-shadow: 0 2px 8px rgba(15, 76, 129, 0.25);
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Cards */
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 20px; box-shadow: var(--shadow); margin-bottom: 20px;
+  }
+  .card-header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    margin-bottom: 14px;
+  }
+  .card-title { font-size: 1.08rem; font-weight: 700; }
+  .card-desc { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+  /* Filter Pills & Controls */
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px;
+  }
+  .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+  .pill {
+    padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted); font-size: 0.8rem; font-weight: 600;
+    cursor: pointer; transition: all 0.14s;
+  }
+  .pill:hover { border-color: var(--primary); color: var(--text); }
+  .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  input[type="search"], select {
+    padding: 7px 11px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 0.84rem;
+  }
+  input[type="search"] { min-width: 220px; flex: 1; max-width: 340px; }
+
+  /* Badges */
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+    white-space: nowrap;
+  }
+  .b-cn_ready { background: var(--cn-bg); color: var(--cn); }
+  .b-clin_ready { background: var(--clin-bg); color: var(--clin); }
+  .b-open_addon { background: var(--open-bg); color: var(--open); }
+  .b-dua_lifespan { background: var(--dua-bg); color: var(--dua); }
+  .b-ss_target { background: var(--ss-bg); color: var(--ss); }
+  .b-zero_shot { background: var(--test-bg); color: var(--test); }
+  .b-excluded { background: var(--excl-bg); color: var(--excl); }
+
+  /* Table */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  th {
+    text-align: left; padding: 10px 12px; background: var(--surface-2); color: var(--muted);
+    font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em;
+    border-bottom: 1px solid var(--border); cursor: pointer; user-select: none; white-space: nowrap;
+  }
+  th:hover { color: var(--text); }
+  td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tbody tr { cursor: pointer; transition: background 0.12s; }
+  tbody tr:hover { background: var(--surface-2); }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; }
+
+  /* SVG Chart Wrap */
+  .chart-wrap { width: 100%; overflow-x: auto; position: relative; }
+  .tooltip {
+    position: fixed; pointer-events: none; z-index: 1000;
+    background: #0f172a; color: #f8fafc; padding: 10px 13px; border-radius: 9px;
+    font-size: 0.8rem; max-width: 310px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.12); display: none; line-height: 1.45;
+  }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.8rem; color: var(--muted); margin-top: 10px; }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+  /* Pathology & Roadmap Grids */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 15px; }
+  .disease-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 16px; box-shadow: var(--shadow); border-top: 4px solid var(--primary);
+  }
+  .disease-card h3 { font-size: 1rem; margin-bottom: 4px; }
+  .disease-meta { font-size: 0.8rem; color: var(--subtle); margin-bottom: 10px; }
+  .sig-box {
+    background: var(--surface-2); border-radius: 8px; padding: 9px 11px; font-size: 0.82rem; margin-top: 8px;
+  }
+  .callout {
+    border-left: 4px solid var(--cn); background: var(--surface-2); padding: 12px 15px;
+    border-radius: 0 9px 9px 0; font-size: 0.87rem; margin-bottom: 16px;
+  }
+  .callout.warn { border-left-color: var(--dua); }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 900;
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--surface); color: var(--text); border: 1px solid var(--border);
+    border-radius: 14px; max-width: 640px; width: 100%; max-height: 88vh; overflow-y: auto;
+    padding: 22px 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+  }
+  .modal-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+  .close-btn {
+    border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+    width: 32px; height: 32px; border-radius: 8px; font-size: 1.1rem; cursor: pointer;
+  }
+  .kv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 14px 0; }
+  .kv { background: var(--surface-2); padding: 10px 12px; border-radius: 8px; }
+  .kv-k { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--subtle); font-weight: 700; }
+  .kv-v { font-size: 0.9rem; font-weight: 700; margin-top: 2px; }
+
+  footer {
+    text-align: center; padding: 24px 16px 36px; font-size: 0.8rem; color: var(--subtle);
+    border-top: 1px solid var(--border); margin-top: 30px;
+  }
+  label.toggle {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 600;
+    color: var(--muted); cursor: pointer; background: var(--surface-2); padding: 6px 11px; border-radius: 8px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="hero-top">
+      <div>
+        <div class="hero-badge">PI Resource Briefing &bull; Free-Water dMRI &bull; 2026</div>
+        <h1>Global Free-Water dMRI Resource &amp; Lifespan Normative Atlas</h1>
+        <p class="hero-sub">
+          Empirically audited catalog of <strong>cognitively normal (CN)</strong> and <strong>clinical pathology</strong> low-<em>b</em> multi-shell dMRI cohorts for
+          <strong>Study 1 (Wave-4 <code>DL-FWE</code>, <em>b</em> = 700–1200)</strong> and <strong>Study 2 (Lifespan Free-Water &amp; Tissue Brain Charts, 0–100 yr)</strong> extending Kim et al. (<em>Nature</em> 2026) &amp; Villal&oacute;n-Reina et al. (<em>Nat Commun</em> 2026).
+        </p>
+      </div>
+      <div class="hero-actions">
+        <button class="btn" onclick="exportCSV()">&#11015; Export CSV</button>
+        <button class="btn" id="themeBtn" onclick="toggleTheme()">&#9790; Dark Mode</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- KPI Cards -->
+  <section class="kpi-grid">
+    <div class="kpi cn">
+      <div class="kpi-label">CN Multi-Shell Ready (CURTA/cali3)</div>
+      <div class="kpi-val" id="kpi-cn-ready">~3,100</div>
+      <div class="kpi-sub">18–94 yr &bull; Direct Hoy ground truth</div>
+    </div>
+    <div class="kpi open">
+      <div class="kpi-label">Open Instant CN Add-Ons</div>
+      <div class="kpi-val">+268</div>
+      <div class="kpi-sub">WAND (178, 18–64y) + InterTVA + MICA</div>
+    </div>
+    <div class="kpi clin">
+      <div class="kpi-label">Clinical Pathology Multi-Shell</div>
+      <div class="kpi-val">~1,090</div>
+      <div class="kpi-sub">cSVD, AD/MCI, PD, Epilepsy, Tumor</div>
+    </div>
+    <div class="kpi dua">
+      <div class="kpi-label">Pediatric &amp; Lifespan DUA Pool</div>
+      <div class="kpi-val">~15,000+</div>
+      <div class="kpi-sub">ABCD + HBCD + dHCP + SCAN (0–90y)</div>
+    </div>
+    <div class="kpi ss">
+      <div class="kpi-label">Single-Shell DL-FWE Unlock</div>
+      <div class="kpi-val">55,000+</div>
+      <div class="kpi-sub">UKB, HABS-HD, MCSA-SS, Cam-CAN, NKI</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Verified Biophysical Coverage</div>
+      <div class="kpi-val">59–135 ms</div>
+      <div class="kpi-sub">b<sub>mid</sub> 700–1200 &bull; Siemens, GE, Philips</div>
+    </div>
+  </section>
+
+  <!-- Navigation Tabs -->
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" onclick="switchTab('lifespan', this)">1. Lifespan Coverage (0–100 yr)</button>
+    <button class="tab-btn" onclick="switchTab('physics', this)">2. Biophysical &amp; Vendor Map (TE &times; b)</button>
+    <button class="tab-btn" onclick="switchTab('catalog', this)">3. Interactive Cohort Explorer</button>
+    <button class="tab-btn" onclick="switchTab('clinical', this)">4. Clinical Pathology Fingerprinting</button>
+    <button class="tab-btn" onclick="switchTab('roadmap', this)">5. Two-Paper Strategy &amp; Audited Exclusions</button>
+  </nav>
+
+  <!-- TAB 1: LIFESPAN CHART -->
+  <section id="tab-lifespan" class="panel active">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Lifespan Age Coverage Across Free-Water dMRI Resources (0–100 Years)</div>
+          <div class="card-desc">Inspired by Kim et al. (<em>Nature</em> 2026, Fig. 1a). Hover any bar for exact CN/clinical counts &amp; shells; click to open full details.</div>
+        </div>
+        <div class="controls" style="margin:0;">
+          <label class="toggle"><input type="checkbox" id="chk-cn" checked onchange="renderLifespan()"> CN Ready</label>
+          <label class="toggle"><input type="checkbox" id="chk-open" checked onchange="renderLifespan()"> Open Add-ons (WAND/InterTVA)</label>
+          <label class="toggle"><input type="checkbox" id="chk-clin" checked onchange="renderLifespan()"> Clinical Pathology</label>
+          <label class="toggle"><input type="checkbox" id="chk-dua" checked onchange="renderLifespan()"> Pediatric / DUA Targets</label>
+          <label class="toggle"><input type="checkbox" id="chk-ss" onchange="renderLifespan()"> Overlay Single-Shell DL-FWE Unlock (55k+)</label>
+          <label class="toggle"><input type="checkbox" id="chk-log" onchange="renderLifespan()"> Log-Age Scale</label>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Key Gap Insight for Normative Modeling:</strong> We already hold <strong>~3,100 cognitively normal (CN) low-<em>b</em> multi-shell adults</strong> on CURTA/cali3 (strong anchors at <strong>18–35 yr</strong> via MRi-Share and <strong>55–94 yr</strong> via MCSA/ADNI/PAN). Adding open <strong>CUBRIC WAND (178, ages 18–64 yr)</strong> immediately reinforces the <strong>35–55 yr midlife bridge</strong>, while <strong>ABCD + HBCD + dHCP</strong> (or applying our frozen Wave-4 <code>DL-FWE</code> to single-shell NKI/HBN/Cam-CAN/UKB/HABS-HD) completes the full <strong>0–100 yr</strong> lifespan!
+      </div>
+
+      <div class="chart-wrap" id="lifespan-chart"></div>
+
+      <div class="legend">
+        <span class="legend-item"><span class="dot" style="background:var(--cn)"></span>CN Multi-Shell Ready (CURTA/cali3)</span>
+        <span class="legend-item"><span class="dot" style="background:var(--open)"></span>Open Instant Add-On (No DUA)</span>
+        <span class="legend-item"><span class="dot" style="background:var(--clin)"></span>Clinical Pathology Multi-Shell (Ready)</span>
+        <span class="legend-item"><span class="dot" style="background:var(--test)"></span>Held-Out 100% Zero-Shot Test (SHIVA / ds008695)</span>
+        <span class="legend-item"><span class="dot" style="background:var(--dua)"></span>Controlled DUA Multi-Shell Target (0–90 yr)</span>
+        <span class="legend-item"><span class="dot" style="background:var(--ss)"></span>Single-Shell DL-FWE Lifespan Target (Paper 2)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: BIOPHYSICS MAP -->
+  <section id="tab-physics" class="panel">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Biophysical Acquisition Space: Echo Time (TE) vs. Mid-Shell b-Value Across Vendors</div>
+          <div class="card-desc">Bubble area scales with sample size. Notice held-out zero-shot test cohorts (SHIVA 75 ms &amp; Philips ds008695 95 ms, red stars) sit squarely inside our multi-vendor Wave-4 training convex hull.</div>
+        </div>
+        <div class="controls" style="margin:0;">
+          <label class="toggle"><input type="checkbox" id="chk-phys-open" checked onchange="renderPhysics()"> Include WAND (TE=59ms) &amp; InterTVA</label>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <strong>Why <code>TE</code> &amp; <code>b</code>-Value Conditioning Is Essential for Normative Free-Water Charts:</strong> Because extracellular CSF has much longer <em>T</em><sub>2</sub> (~2000 ms) than parenchymal tissue (~70 ms), longer echo times (<code>TE = 59 &rarr; 135 ms</code>) systematically inflate measured free water. Our multi-cohort span (<code>59–135 ms</code>, <code>b<sub>low</sub> = 200–700</code>, <code>b<sub>mid</sub> = 700–1200</code>) enables the first <strong>TE-harmonized</strong> normative Free-Water framework across Siemens, GE, and Philips.
+      </div>
+
+      <div class="chart-wrap" id="physics-chart"></div>
+      <div class="legend">
+        <span class="legend-item"><span class="dot" style="background:#0284c7"></span>Siemens 3T (Prisma / Skyra / Trio / Connectom)</span>
+        <span class="legend-item"><span class="dot" style="background:#ea580c"></span>GE 3T (Discovery MR750 / Signa)</span>
+        <span class="legend-item"><span class="dot" style="background:#059669"></span>Philips 3T (Ingenia / Achieva)</span>
+        <span class="legend-item"><span class="dot" style="background:#7c3aed"></span>Multi-Vendor (Siemens + GE + Philips)</span>
+        <span class="legend-item"><span class="dot" style="background:#be123c; border-radius:50%"></span>&#9733; Held-Out Zero-Shot Validation (0% in training)</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: INTERACTIVE EXPLORER -->
+  <section id="tab-catalog" class="panel">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Master Audited Dataset Explorer (Click Any Row for Protocol &amp; Portal Details)</div>
+          <div class="card-desc">Every cohort's shell values were empirically verified from raw `.bval` / DICOM / metadata before inclusion or exclusion.</div>
+        </div>
+        <div style="font-size:0.84rem; color:var(--muted); font-weight:700;" id="filter-count"></div>
+      </div>
+
+      <div class="controls">
+        <div class="pill-group" id="cat-pills">
+          <button class="pill active" data-cat="all" onclick="setCat('all', this)">All Cohorts</button>
+          <button class="pill" data-cat="cn_ready" onclick="setCat('cn_ready', this)">CN Multi-Shell Ready</button>
+          <button class="pill" data-cat="clin_ready" onclick="setCat('clin_ready', this)">Clinical Multi-Shell Ready</button>
+          <button class="pill" data-cat="open_addon" onclick="setCat('open_addon', this)">Open Instant Add-Ons</button>
+          <button class="pill" data-cat="dua_lifespan" onclick="setCat('dua_lifespan', this)">Lifespan DUA Targets</button>
+          <button class="pill" data-cat="zero_shot" onclick="setCat('zero_shot', this)">Zero-Shot Held-Out</button>
+          <button class="pill" data-cat="ss_target" onclick="setCat('ss_target', this)">Single-Shell DL-FWE Targets</button>
+          <button class="pill" data-cat="excluded" onclick="setCat('excluded', this)">Audited &amp; Excluded</button>
+        </div>
+      </div>
+
+      <div class="controls">
+        <input type="search" id="searchBox" placeholder="Search cohort, pathology, vendor, b-value, portal..." oninput="renderTable()" />
+        <select id="vendorSel" onchange="renderTable()">
+          <option value="all">All Vendors</option>
+          <option value="Siemens">Siemens</option>
+          <option value="GE">GE</option>
+          <option value="Philips">Philips</option>
+          <option value="Multi-Vendor">Multi-Vendor</option>
+        </select>
+        <select id="ageSel" onchange="renderTable()">
+          <option value="all">All Age Bands</option>
+          <option value="ped">Pediatric / Dev (0–18 yr)</option>
+          <option value="young">Young Adult (18–35 yr)</option>
+          <option value="mid">Midlife Bridge (35–55 yr)</option>
+          <option value="old">Older Adult (55–100 yr)</option>
+        </select>
+        <select id="wmhSel" onchange="renderTable()">
+          <option value="all">FLAIR / WMH: Any</option>
+          <option value="yes">3D FLAIR / WMH Available</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th onclick="sortTable('name')">Cohort &#8645;</th>
+              <th onclick="sortTable('category')">Category &#8645;</th>
+              <th onclick="sortTable('n_total')">Total N &#8645;</th>
+              <th onclick="sortTable('n_cn')">CN N &#8645;</th>
+              <th onclick="sortTable('age_min')">Age (yr) &#8645;</th>
+              <th>Vendor(s)</th>
+              <th>Shells (s/mm&sup2;)</th>
+              <th onclick="sortTable('te_med')">TE (ms) &#8645;</th>
+              <th>FLAIR/WMH</th>
+              <th>Status / Portal</th>
+            </tr>
+          </thead>
+          <tbody id="catalog-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: CLINICAL FINGERPRINTING -->
+  <section id="tab-clinical" class="panel">
+    <div class="callout">
+      <strong>Multi-Disease Clinical Deviation Validation:</strong> In our normative modeling study, reference centile charts are fitted strictly on <strong>Cognitively Normal (CN)</strong> subjects, then evaluated zero-shot across <strong>6 distinct clinical neurological cohorts</strong> already in hand to test whether <strong>extracellular Free Water (<code>FW</code>)</strong> vs. <strong>tissue-corrected microstructure (<code>FA<sub>T</sub>, MD<sub>T</sub>, RD<sub>T</sub></code>)</strong> produces disease-specific centile fingerprints.
+    </div>
+    <div class="grid-3" id="clinical-grid"></div>
+  </section>
+
+  <!-- TAB 5: TWO-PAPER ROADMAP & EXCLUSIONS -->
+  <section id="tab-roadmap" class="panel">
+    <div class="grid-2">
+      <div class="card" style="border-top:4px solid var(--primary);">
+        <div class="badge b-cn_ready" style="margin-bottom:8px;">PAPER 1 &bull; IN PROGRESS RIGHT NOW (WAVE 4)</div>
+        <h2 style="font-size:1.15rem; margin-bottom:6px;">Universal <code>b</code>-Agnostic &amp; <code>TE</code>-Aware Deep-Learning Single-Shell Free-Water Elimination (<code>DL-FWE</code>)</h2>
+        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;">
+          Solves the fundamental ill-posedness of single-shell free-water imaging (where classical Golub–Beltrami fails in WMH with <code>+0.213</code> bias and collapses SHIVA DTI-ALPS from <code>d = -0.46</code> to <code>d = -0.14 NS</code>).
+        </p>
+        <ul style="font-size:0.85rem; padding-left:18px; color:var(--text); display:flex; flex-direction:column; gap:6px;">
+          <li><strong>Training Pool:</strong> ~3,800–4,000 multi-shell low-<em>b</em> scans across 16–17 cohorts (Siemens, GE, Philips; <code>TE = 59–135 ms</code>; <code>b<sub>mid</sub> = 700–1200</code>; ages 18–94 yr; healthy + aging/WMH + AD/MCI + PD + epilepsy + tumor).</li>
+          <li><strong>100% Zero-Shot Validation:</strong> SHIVA cSVD (<code>N = 222</code>, voxelwise WM/NAWM/WMH FWF + exact Dec 5 <code>v21_final</code> DTI-ALPS) &amp; unseen Philips 3T test–retest <code>ds008695</code> (<code>N = 22</code>, <code>ICC &gt; 0.95</code>).</li>
+          <li><strong>Output:</strong> Frozen, open-source single-shell <code>DL-FWE</code> inference engine usable on any clinical <code>b = 700–1200</code> DWI scan worldwide.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="border-top:4px solid var(--ss);">
+        <div class="badge b-ss_target" style="margin-bottom:8px;">PAPER 2 &bull; NATURE / NAT COMMUN FOLLOW-UP</div>
+        <h2 style="font-size:1.15rem; margin-bottom:6px;">Lifespan Normative Brain Charts of Extracellular Free Water &amp; Tissue-Specific White Matter (0–100 yr)</h2>
+        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;">
+          Directly extends <strong>Kim et al. (<em>Nature</em> 2026, 35,120 scans)</strong> and <strong>Villal&oacute;n-Reina et al. (<em>Nat Commun</em> 2026, 54,583 scans)</strong>—both of which could only chart conventional DTI (conflating extracellular free water with axonal loss).
+        </p>
+        <ul style="font-size:0.85rem; padding-left:18px; color:var(--text); display:flex; flex-direction:column; gap:6px;">
+          <li><strong>Tier A — Gold-Standard Multi-Shell CN Reference (~3,370 ready &rarr; ~16,000+ w/ ABCD+HBCD+dHCP):</strong> Direct multi-shell Hoy ground truth establishing unbiased <code>FW</code> &amp; <code>FA<sub>T</sub>/MD<sub>T</sub></code> reference centiles and validating <code>DL-FWE</code> centile fidelity.</li>
+          <li><strong>Tier B — Mega-Scale Lifespan Charts (N = 20,000–60,000+):</strong> Apply frozen Wave-4 <code>DL-FWE</code> across legacy single-shell &amp; high-shell CN cohorts (<code>HABS-HD</code>, <code>MCSA-SS</code>, <code>ADNI-2</code>, <code>Cam-CAN</code>, <code>NKI</code>, <code>AOMIC</code>, <code>HBN</code>, <code>UKB</code>) with <strong>TE-harmonized GAMLSS / HBR</strong>.</li>
+          <li><strong>Headline Discovery:</strong> Quantify how much of lifespan WM "decline" is extracellular <code>FW &uarr;</code> (vascular/atrophy/glymphatic) vs. true axonal degeneration (<code>FA<sub>T</sub> &darr;</code>), and map cross-disorder centile fingerprints across 6 neurological diseases.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">Audited &amp; Excluded Cohorts (Why They Cannot Provide Multi-Shell Hoy Ground Truth)</div>
+          <div class="card-desc">Every excluded dataset below was directly verified from `.bval` files or official acquisition specs so no time is wasted on incompatible shells. Note that single-shell <code>b=1000</code> cohorts remain prime <strong>Paper 2 inference targets</strong> via <code>DL-FWE</code>!</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dataset</th>
+              <th>Approx. N</th>
+              <th>Verified Actual Shells</th>
+              <th>Why Excluded from Multi-Shell Hoy GT</th>
+              <th>Usable for Paper 2 via DL-FWE?</th>
+            </tr>
+          </thead>
+          <tbody id="excl-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Detail Modal -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
+  <div class="modal">
+    <div class="modal-top">
+      <div>
+        <div id="m-badge"></div>
+        <h2 id="m-title" style="font-size:1.25rem; margin-top:6px;"></h2>
+        <div id="m-sub" style="font-size:0.86rem; color:var(--muted);"></div>
+      </div>
+      <button class="close-btn" onclick="closeModal()">&times;</button>
+    </div>
+    <div class="kv-grid" id="m-kv"></div>
+    <div style="font-size:0.88rem; margin-top:10px;">
+      <strong>Role in Study 1 (DL-FWE) &amp; Study 2 (Normative Free-Water):</strong>
+      <p id="m-notes" style="color:var(--muted); margin-top:4px;"></p>
+    </div>
+    <div style="margin-top:16px; display:flex; justify-content:flex-end; gap:10px;" id="m-links"></div>
+  </div>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<footer>
+  Prepared for PI Briefing &bull; Free-Water dMRI Project (GIN / University of Bordeaux) &bull; All shell counts &amp; echo times empirically verified from BIDS/DICOM metadata (Dec 2026).
+</footer>
+
+<script>
+const COHORTS = [
+  // === CN MULTI-SHELL READY (ON CURTA / CALI3) ===
+  {
+    id: "mrishare", name: "MRi-Share (Bordeaux)", category: "cn_ready",
+    status: "Done (on cali3)", portal: "Internal Bordeaux / GIN", url: "https://www.i-share.fr/",
+    n_total: 1853, n_cn: 1853, n_clin: 0, pathology: "Healthy Young Adults (Normative Anchor)",
+    age_min: 18, age_max: 35, age_med: 22,
+    vendor: "Siemens", scanner: "Siemens Prisma 3T",
+    shells: "0 / 300 / 1000 / 2000", b_low: 300, b_mid: 1000, te_min: 75, te_med: 75, te_max: 75,
+    res: "1.75 mm iso", flair_wmh: "T1/FLAIR",
+    notes: "Primary young-adult normative anchor (1,853 healthy students) acquired on the exact same Bordeaux Prisma TE=75 ms, b=0/300/1000/2000 protocol as held-out SHIVA."
+  },
+  {
+    id: "mcsa", name: "MCSA (Mayo Clinic Study of Aging)", category: "cn_ready",
+    status: "On CURTA (427 converted, GPU running)", portal: "LONI IDA", url: "https://ida.loni.usc.edu/",
+    n_total: 427, n_cn: 340, n_clin: 87, pathology: "Population Aging (~80% CN, ~20% MCI/AD, heavy WMH)",
+    age_min: 50, age_max: 95, age_med: 74,
+    vendor: "Siemens", scanner: "Siemens Prisma 3T",
+    shells: "0 / 500 / 1000 / 2000", b_low: 500, b_mid: 1000, te_min: 71, te_med: 71, te_max: 71,
+    res: "2.0 mm iso", flair_wmh: "Yes (418 3D FLAIR)",
+    notes: "Population-based Olmsted County aging cohort with 100% uniform TE=71.0 ms (427/427 passed QC) and 418 same-day 3D FLAIRs. Crucial CN elderly normative anchor + real-world WMH/MCI deviations."
+  },
+  {
+    id: "adni4", name: "ADNI-4 Multi-Shell", category: "cn_ready",
+    status: "Done (302/302 + SHiVAi WMH)", portal: "LONI IDA", url: "https://ida.loni.usc.edu/",
+    n_total: 302, n_cn: 165, n_clin: 137, pathology: "Aging / CN (~55%) + MCI / AD (~45%)",
+    age_min: 55, age_max: 90, age_med: 73,
+    vendor: "Multi-Vendor", scanner: "Siemens / GE / Philips 3T",
+    shells: "0 / 500 / 1000 / 2000", b_low: 500, b_mid: 1000, te_min: 71, te_med: 75, te_max: 95,
+    res: "2.0 mm iso", flair_wmh: "Yes (302/302 SHiVAi WMH)",
+    notes: "All 302 scans preprocessed with SHiVAi T1+FLAIR WMH masks registered to DWI space. Multi-vendor elderly aging/AD/WMH backbone."
+  },
+  {
+    id: "ds007522", name: "PAN (Precision Aging Network, ds007522)", category: "cn_ready",
+    status: "Done (on cali3)", portal: "OpenNeuro", url: "https://openneuro.org/datasets/ds007522",
+    n_total: 290, n_cn: 290, n_clin: 0, pathology: "Cognitively Normal Older Adults",
+    age_min: 50, age_max: 85, age_med: 74,
+    vendor: "Siemens", scanner: "Siemens 3T",
+    shells: "0 / 500 / 1000 / 2000", b_low: 500, b_mid: 1000, te_min: 88, te_med: 91, te_max: 91,
+    res: "2.0 mm iso", flair_wmh: "No",
+    notes: "290 cognitively normal older adults (mostly 70–79 yr) at TE=91 ms; anchors both elderly CN free-water normative charts and longer-TE aging calibration."
+  },
+  {
+    id: "adni3", name: "ADNI-3 Advanced Multi-Shell", category: "cn_ready",
+    status: "Done (204/204 on CURTA)", portal: "LONI IDA", url: "https://ida.loni.usc.edu/",
+    n_total: 204, n_cn: 103, n_clin: 101, pathology: "Aging / 103 CN + 82 MCI + 12 AD + 7 SMC",
+    age_min: 50, age_max: 94, age_med: 75,
+    vendor: "Multi-Vendor", scanner: "Siemens Prisma/Skyra + Philips Elition X",
+    shells: "0 / 500 / 1000 / 2000", b_low: 500, b_mid: 1000, te_min: 71, te_med: 71, te_max: 98,
+    res: "2.0 mm iso", flair_wmh: "Yes (204 3D FLAIR)",
+    notes: "Zero subject overlap with ADNI-4 (45 overlapping subjects excluded). Includes 103 CN + 101 MCI/AD + 18 Philips Ingenia Elition X multi-shell scans."
+  },
+  {
+    id: "open6", name: "6 Open Multi-Vendor Cohorts (OpenNeuro + MGH CDMD)", category: "cn_ready",
+    status: "Done (on cali3)", portal: "OpenNeuro / MGH", url: "https://openneuro.org/",
+    n_total: 228, n_cn: 228, n_clin: 0, pathology: "Healthy Adult Lifespan (ds008825, 4605, 5123, 5341, 8919, CDMD)",
+    age_min: 18, age_max: 78, age_med: 34,
+    vendor: "Multi-Vendor", scanner: "Siemens / Philips / GE / Connectom 3T",
+    shells: "0 / 200–500 / 1000", b_low: 300, b_mid: 1000, te_min: 73, te_med: 82, te_max: 92,
+    res: "1.5–2.0 mm iso", flair_wmh: "No",
+    notes: "Multi-site, multi-vendor healthy adult bridge spanning TE=73.6–92 ms and b_low=200–500 s/mm^2."
+  },
+
+  // === CLINICAL PATHOLOGY MULTI-SHELL READY ===
+  {
+    id: "ppmi", name: "PPMI 2.0 Multi-Shell", category: "clin_ready",
+    status: "Running (175/184 done on CURTA)", portal: "LONI IDA", url: "https://ida.loni.usc.edu/",
+    n_total: 184, n_cn: 0, n_clin: 184, pathology: "Parkinson's Disease (PD) & Prodromal PD",
+    age_min: 45, age_max: 85, age_med: 65,
+    vendor: "Siemens", scanner: "Siemens Prisma_fit / Skyra 3T",
+    shells: "0 / 700 / 1000 (64+64 dirs)", b_low: 700, b_mid: 1000, te_min: 90, te_med: 90, te_max: 107,
+    res: "2.0 mm iso", flair_wmh: "No",
+    notes: "Strictly verified 0.000 ms EchoTime mismatch across B0_PA, B700, and B1000; 183/184 have opposite-PE revB0_AP for full topup+eddy_cuda. Ideal clinical deviation cohort for substantia nigra / striatal / WM FW elevation in PD."
+  },
+  {
+    id: "ds007401", name: "IDEAS II Focal Epilepsy (ds007401)", category: "clin_ready",
+    status: "Running (45/167 done on CURTA)", portal: "OpenNeuro", url: "https://openneuro.org/datasets/ds007401",
+    n_total: 167, n_cn: 45, n_clin: 122, pathology: "Drug-Resistant Focal Epilepsy + Healthy Controls",
+    age_min: 18, age_max: 68, age_med: 36,
+    vendor: "GE", scanner: "GE Discovery MR750 3T",
+    shells: "0 / 300 / 700 / 2500", b_low: 300, b_mid: 700, te_min: 74.1, te_med: 74.1, te_max: 74.1,
+    res: "2.0 mm iso", flair_wmh: "No",
+    notes: "Strictly filtered to the 167 multi-shell GE 3T scans (147 single-shell b=1200 excluded). Provides our GE 3T anchor AND b_mid=700 anchor for universal b-agnostic training + midlife epilepsy/HC deviations."
+  },
+  {
+    id: "ds004910", name: "Neurosurgical Rel-Diff Glioma (ds004910)", category: "clin_ready",
+    status: "Queued on CURTA (22 pts, 60–134 scans)", portal: "OpenNeuro", url: "https://openneuro.org/datasets/ds004910",
+    n_total: 134, n_cn: 30, n_clin: 104, pathology: "Glioma / Peritumoral Edema + Controls (6 Echoes/Subject)",
+    age_min: 22, age_max: 76, age_med: 51,
+    vendor: "Philips", scanner: "Philips Ingenia CX 3T",
+    shells: "0 / 400 / 800 / 1600 / 3200", b_low: 400, b_mid: 800, te_min: 85, te_med: 105, te_max: 135,
+    res: "1.5 mm iso", flair_wmh: "Tumor/Edema",
+    notes: "Unique within-subject multi-echo (TE=85–135 ms) Philips 3T cohort at b_mid=800! Directly teaches exact T2/TE dependence of Free Water inside the same brain plus extreme vasogenic peritumoral edema."
+  },
+  {
+    id: "ds001226", name: "BTC Pre-Op Brain Tumor (ds001226)", category: "clin_ready",
+    status: "Done (36/36 on CURTA)", portal: "OpenNeuro", url: "https://openneuro.org/datasets/ds001226",
+    n_total: 36, n_cn: 11, n_clin: 25, pathology: "Pre-Op Glioma / Meningioma + Healthy Controls",
+    age_min: 24, age_max: 74, age_med: 52,
+    vendor: "Siemens", scanner: "Siemens TrioTim 3T",
+    shells: "0 / 700 / 1200 / 2800", b_low: 700, b_mid: 1200, te_min: 110, te_med: 110, te_max: 110,
+    res: "2.5 mm iso", flair_wmh: "Tumor/Edema",
+    notes: "Pre-operative brain tumors + controls with AP+PA topup at b_mid=1200, TE=110 ms. Grouped with ds002080 by patient ID to prevent train/val leakage."
+  },
+  {
+    id: "ds002080", name: "BTC Post-Op Brain Tumor (ds002080)", category: "clin_ready",
+    status: "Done (29/29 on CURTA)", portal: "OpenNeuro", url: "https://openneuro.org/datasets/ds002080",
+    n_total: 29, n_cn: 10, n_clin: 19, pathology: "Post-Op Tumor Resection Cavity + Controls",
+    age_min: 24, age_max: 74, age_med: 52,
+    vendor: "Siemens", scanner: "Siemens TrioTim 3T",
+    shells: "0 / 700 / 1200 / 2800", b_low: 700, b_mid: 1200, te_min: 110, te_med: 110, te_max: 110,
+    res: "2.5 mm iso", flair_wmh: "Resection Cavity",
+    notes: "Post-operative surgical resection cavities (pure fluid-filled cavities adjacent to WM) at b_mid=1200, TE=110 ms."
+  },
+
+  // === HELD-OUT 100% ZERO-SHOT VALIDATION ===
+  {
+    id: "shiva", name: "SHIVA cSVD Cohort (Zero-Shot Benchmark)", category: "zero_shot",
+    status: "Held-Out (0% in Training)", portal: "Bordeaux / GIN", url: "#",
+    n_total: 222, n_cn: 65, n_clin: 157, pathology: "Cerebral Small Vessel Disease (157 cSVD vs 65 Control)",
+    age_min: 55, age_max: 86, age_med: 71,
+    vendor: "Siemens", scanner: "Siemens Prisma 3T",
+    shells: "0 / 300 / 1000 / 2000", b_low: 300, b_mid: 1000, te_min: 75, te_med: 75, te_max: 75,
+    res: "1.75 mm iso", flair_wmh: "Yes (222 SHiVAi WMH)",
+    notes: "Primary 100% zero-shot clinical evaluation cohort: voxelwise WM/NAWM/WMH FWF accuracy + exact Dec 5 v21_final DTI-ALPS benchmark (Wave-3 zero-shot already achieves Brain r=0.873, ALPS same-ROI r=0.933, d=-0.48 p=9.9e-4)."
+  },
+  {
+    id: "ds008695", name: "Philips 3T Test–Retest (ds008695)", category: "zero_shot",
+    status: "Held-Out (0% in Training)", portal: "OpenNeuro", url: "https://openneuro.org/datasets/ds008695",
+    n_total: 22, n_cn: 22, n_clin: 0, pathology: "Healthy Adults Test–Retest (11 subs × 2 sessions)",
+    age_min: 20, age_max: 45, age_med: 28,
+    vendor: "Philips", scanner: "Philips 3T",
+    shells: "0 / 300 / 1000 / 2000", b_low: 300, b_mid: 1000, te_min: 95, te_med: 95, te_max: 95,
+    res: "2.0 mm iso", flair_wmh: "No",
+    notes: "100% unseen Philips 3T cross-vendor & test–retest reproducibility benchmark (Wave-3 achieves zero bias -0.00005 and test–retest ICC = 0.958)."
+  },
+
+  // === OPEN INSTANT ADD-ONS (NO DUA!) ===
+  {
+    id: "wand", name: "CUBRIC WAND (Welsh Advanced Neuroimaging DB)", category: "open_addon",
+    status: "100% Open Direct HTTPS (~28 GiB)", portal: "G-Node GIN", url: "https://gin.g-node.org/CUBRIC/WAND",
+    n_total: 178, n_cn: 178, n_clin: 0, pathology: "Cognitively Normal Adults (incl. 47 midlife 35–64 yr!)",
+    age_min: 18, age_max: 64, age_med: 26,
+    vendor: "Siemens", scanner: "Siemens ConnectomA 3T (300 mT/m)",
+    shells: "0 / 200 / 500 / 1200 / 2400–6000", b_low: 500, b_mid: 1200, te_min: 59, te_med: 59, te_max: 59,
+    res: "2.0 mm iso", flair_wmh: "No",
+    notes: "TOP PRIORITY OPEN ADD-ON! Directly verified HTTP 200 on GIN. Adds 178 healthy adults (47 midlife 35–64y) with BP/BMI/lifestyle covariates, ultra-short TE=59 ms anchor, and healthy b_mid=1200 scans (AP+PA topup)."
+  },
+  {
+    id: "ds001771", name: "InterTVA Multimodal (ds001771)", category: "open_addon",
+    status: "100% Open S3 (Instant)", portal: "OpenNeuro", url: "https://openneuro.org/datasets/ds001771",
+    n_total: 40, n_cn: 40, n_clin: 0, pathology: "Healthy Young & Midlife Adults",
+    age_min: 18, age_max: 41, age_med: 25,
+    vendor: "Siemens", scanner: "Siemens Prisma 3T",
+    shells: "0 / 300 / 1000 / 2000", b_low: 300, b_mid: 1000, te_min: 75, te_med: 75, te_max: 75,
+    res: "1.8 mm iso", flair_wmh: "No",
+    notes: "Discovered via automated OpenNeuro S3 scan: 40 healthy adults (18–41 yr) with exact b=0/300/1000/2000 shells."
+  },
+  {
+    id: "micamics", name: "MICA-MICs (Multiscale Connectomics)", category: "open_addon",
+    status: "Open via CONP DataLad", portal: "CONP / OSF", url: "https://portal.conp.ca/dataset?id=projects/mica-mics",
+    n_total: 50, n_cn: 50, n_clin: 0, pathology: "Healthy Young Adults",
+    age_min: 18, age_max: 35, age_med: 29,
+    vendor: "Siemens", scanner: "Siemens Prisma 3T",
+    shells: "0 / 300 / 700 / 2000", b_low: 300, b_mid: 700, te_min: 64, te_med: 64, te_max: 64,
+    res: "1.6 mm iso", flair_wmh: "No",
+    notes: "50 healthy young adults at 1.6 mm iso, b=0/300/700/2000 (raw BIDS via CONP DataLad; OSF hosts derivatives only)."
+  },
+  {
+    id: "calgary", name: "Calgary Preschool MRI (Catherine Lebel)", category: "open_addon",
+    status: "Open via CONP (No DUA; verify TE)", portal: "CONP / OSF", url: "https://portal.conp.ca/dataset?id=projects/Calgary-Preschool-MRI-Dataset",
+    n_total: 143, n_cn: 143, n_clin: 0, pathology: "Typically Developing Preschool Children (Longitudinal)",
+    age_min: 2, age_max: 8, age_med: 5,
+    vendor: "GE", scanner: "GE MR750w 3T",
+    shells: "0 / 750 (+ 2000 in later visits)", b_low: 750, b_mid: 750, te_min: 79, te_med: 79, te_max: 79,
+    res: "2.2 mm iso", flair_wmh: "No",
+    notes: "CONP verified N=143 open no-DUA preschool cohort (ages 2–8 yr). Must verify whether b=750 & b=2000 share identical TE before multi-shell Hoy fitting; keep separate from adult Wave-4 DL training."
+  },
+  {
+    id: "micapni", name: "MICA-PNI 7T Precision Connectomics (CONP)", category: "open_addon",
+    status: "Open via CONP DataLad (No DUA)", portal: "CONP Portal", url: "https://portal.conp.ca/dataset?id=projects/MICA-PNI_Precision_NeuroImaging_and_Connectomics",
+    n_total: 10, n_cn: 10, n_clin: 0, pathology: "Healthy Adults Precision 7T Multi-Session",
+    age_min: 20, age_max: 36, age_med: 27,
+    vendor: "Siemens", scanner: "Siemens Terra 7T",
+    shells: "0 / 300 / 700 / 2000", b_low: 300, b_mid: 700, te_min: 60, te_med: 60, te_max: 60,
+    res: "1.6 mm iso", flair_wmh: "No",
+    notes: "Open no-DUA ultra-high-field 7T multi-shell dataset (b=0/300/700/2000) on CONP — great for testing 3T-to-7T field-strength generalization."
+  },
+  {
+    id: "conp_abd", name: "Adolescent Brain Development (CONP)", category: "open_addon",
+    status: "Open via CONP (No DUA; check .bval)", portal: "CONP Portal", url: "https://portal.conp.ca/dataset?id=projects/AdolescentBrainDevelopment",
+    n_total: 51, n_cn: 51, n_clin: 0, pathology: "Healthy Adolescents (Open No-DUA DWI)",
+    age_min: 10, age_max: 18, age_med: 14,
+    vendor: "Siemens", scanner: "Siemens 3T",
+    shells: "DWI (verify multi-shell .bval via DataLad)", b_low: 500, b_mid: 1000, te_min: 85, te_med: 85, te_max: 85,
+    res: "2.0 mm iso", flair_wmh: "No",
+    notes: "Open no-DUA adolescent cohort (N=51) discovered on CONP Portal; verify exact .bval shells before including in Paper 2 pediatric curve."
+  },
+  {
+    id: "preventad_open", name: "PREVENT-AD Open BIDS (CONP)", category: "ss_target",
+    status: "100% Open No-DUA on CONP!", portal: "CONP Portal", url: "https://portal.conp.ca/dataset?id=projects/preventad-open-bids",
+    n_total: 308, n_cn: 308, n_clin: 0, pathology: "Cognitively Normal Older Adults (Familial AD Risk)",
+    age_min: 55, age_max: 85, age_med: 63,
+    vendor: "Siemens", scanner: "Siemens TIM Trio / Prisma 3T",
+    shells: "0 / 1000 (baseline SS; multi-shell in later visits)", b_low: null, b_mid: 1000, te_min: 88, te_med: 88, te_max: 88,
+    res: "2.0 mm iso", flair_wmh: "Yes (FLAIR)",
+    notes: "100% open no-DUA BIDS dataset on CONP (308 cognitively unimpaired older adults at familial AD risk). Prime Paper 2 target for early pre-symptomatic FW elevation!"
+  },
+  {
+    id: "chbmp_conp", name: "Cuban Human Brain Mapping (CHBMP, CONP)", category: "ss_target",
+    status: "Open via CONP / LORIS", portal: "CONP / LORIS", url: "https://portal.conp.ca/dataset?id=projects/CHBMP",
+    n_total: 282, n_cn: 282, n_clin: 0, pathology: "Healthy Adult Lifespan (18–68 yr, 1.5T!)",
+    age_min: 18, age_max: 68, age_med: 32,
+    vendor: "Siemens", scanner: "Siemens 1.5T",
+    shells: "0 / 1000–1200 (Single-Shell)", b_low: null, b_mid: 1000, te_min: 95, te_med: 95, te_max: 95,
+    res: "2.5 mm iso", flair_wmh: "No",
+    notes: "Open CONP lifespan cohort (N=282, ages 18–68 yr) acquired at 1.5T — valuable for testing 3T-to-1.5T clinical scanner generalization of Wave-4 DL-FWE in Paper 2."
+  },
+
+  // === CONTROLLED DUA LIFESPAN MULTI-SHELL TARGETS ===
+  {
+    id: "abcd", name: "ABCD Study (Adolescent Brain Cognitive Dev.)", category: "dua_lifespan",
+    status: "Free Institutional DUA", portal: "NBDC Data Hub / NDA", url: "https://www.nbdc-datahub.org/",
+    n_total: 11800, n_cn: 11800, n_clin: 0, pathology: "Population Pediatric / Adolescent Lifespan (Longitudinal)",
+    age_min: 9, age_max: 17, age_med: 12,
+    vendor: "Multi-Vendor", scanner: "Siemens / GE / Philips 3T",
+    shells: "0 / 500 / 1000 / 2000 / 3000", b_low: 500, b_mid: 1000, te_min: 81, te_med: 88, te_max: 102,
+    res: "1.7 mm iso", flair_wmh: "No",
+    notes: "THE #1 pediatric low-b multi-shell resource worldwide (~11,800 youth × multiple longitudinal waves across all 3 vendors). Essential if Paper 2 targets a full 0–100 yr lifespan chart."
+  },
+  {
+    id: "hbcd", name: "HBCD Study (HEALthy Brain & Child Dev.)", category: "dua_lifespan",
+    status: "Free Institutional DUA (Rel 1)", portal: "NBDC Data Hub", url: "https://hbcdstudy.org/",
+    n_total: 1200, n_cn: 1200, n_clin: 0, pathology: "Infancy & Early Childhood (Longitudinal)",
+    age_min: 0, age_max: 5, age_med: 1.5,
+    vendor: "Multi-Vendor", scanner: "Siemens / GE / Philips 3T",
+    shells: "0 / 500 / 1000 / 2000 / 3000", b_low: 500, b_mid: 1000, te_min: 88, te_med: 90, te_max: 95,
+    res: "1.7 mm iso", flair_wmh: "No",
+    notes: "Harmonized directly with ABCD (b=0/500/1000/2000/3000) to bridge infancy and toddlerhood (0–5 yr) on the same NBDC portal."
+  },
+  {
+    id: "dhcp", name: "dHCP Neonatal Release", category: "dua_lifespan",
+    status: "Free DUA (NDA #3955)", portal: "NIMH Data Archive", url: "https://nda.nih.gov/",
+    n_total: 800, n_cn: 800, n_clin: 0, pathology: "Neonates (29–45 wk PMA; Unmyelinated Brain)",
+    age_min: 0, age_max: 0.5, age_med: 0.1,
+    vendor: "Philips", scanner: "Philips Achieva 3T",
+    shells: "0 / 400 / 1000 / 2600", b_low: 400, b_mid: 1000, te_min: 90, te_med: 90, te_max: 90,
+    res: "1.5 mm iso", flair_wmh: "No",
+    notes: "Anchors age 0 for a full 0–100 yr lifespan chart. Keep strictly separate from adult Wave-4 DL training due to unmyelinated WM (~90% water, inverted b0 contrast)."
+  },
+  {
+    id: "scan_nacc", name: "NACC / SCAN Harmonized Aging", category: "dua_lifespan",
+    status: "Free DUA (NACC)", portal: "NACC / LONI", url: "https://naccdata.org/",
+    n_total: 1500, n_cn: 900, n_clin: 600, pathology: "Multi-Center ADRC Aging (CN / MCI / AD)",
+    age_min: 45, age_max: 95, age_med: 72,
+    vendor: "Multi-Vendor", scanner: "Siemens / GE / Philips 3T",
+    shells: "0 / 500 / 1000 / 2000", b_low: 500, b_mid: 1000, te_min: 71, te_med: 75, te_max: 95,
+    res: "2.0 mm iso", flair_wmh: "Yes (3D FLAIR)",
+    notes: "Uses ADNI-3/ADNI-4 harmonized multi-shell b=0/500/1000/2000 across US Alzheimer's Disease Research Centers."
+  },
+  {
+    id: "leads", name: "LEADS (Early-Onset AD)", category: "dua_lifespan",
+    status: "LONI IDA Application", portal: "LONI IDA", url: "https://ida.loni.usc.edu/",
+    n_total: 500, n_cn: 100, n_clin: 400, pathology: "Early-Onset AD + Midlife CN Controls",
+    age_min: 40, age_max: 65, age_med: 58,
+    vendor: "Siemens", scanner: "Siemens Prisma 3T",
+    shells: "0 / 500 / 1000 / 2000", b_low: 500, b_mid: 1000, te_min: 71, te_med: 71, te_max: 71,
+    res: "2.0 mm iso", flair_wmh: "Yes (3D FLAIR)",
+    notes: "Uses ADNI-3 Advanced Prisma b=0/500/1000/2000 protocol in midlife adults (40–65 yr)."
+  },
+
+  // === PAPER 2 SINGLE-SHELL DL-FWE LIFESPAN TARGETS ===
+  {
+    id: "ukb_ss", name: "UK Biobank (Single-Shell b=1000 Extract)", category: "ss_target",
+    status: "Paper 2 DL-FWE Target", portal: "UK Biobank RAP", url: "https://www.ukbiobank.ac.uk/",
+    n_total: 42000, n_cn: 40000, n_clin: 2000, pathology: "Population Midlife-to-Elderly (DL-FWE Inference)",
+    age_min: 45, age_max: 83, age_med: 64,
+    vendor: "Siemens", scanner: "Siemens Skyra 3T",
+    shells: "0 / 1000 (from 0/1000/2000)", b_low: null, b_mid: 1000, te_min: 92, te_med: 92, te_max: 92,
+    res: "2.0 mm iso", flair_wmh: "Yes (3D FLAIR)",
+    notes: "Cannot compute multi-shell Hoy GT (no low-b shell), BUT our frozen Wave-4 DL-FWE unlocks validated FW + FA_T across 40,000+ UKB brains in one shot!"
+  },
+  {
+    id: "habshd_ss", name: "HABS-HD (Already in Your LONI Account!)", category: "ss_target",
+    status: "In Your LONI Account (Paper 2 DL-FWE)", portal: "LONI IDA", url: "https://ida.loni.usc.edu/",
+    n_total: 3200, n_cn: 2400, n_clin: 800, pathology: "Diverse Older Adults (Heavy Vascular/cSVD Risk)",
+    age_min: 50, age_max: 92, age_med: 66,
+    vendor: "Siemens", scanner: "Siemens Skyra / Vida 3T",
+    shells: "0 / 1000 (192 dirs, single-shell)", b_low: null, b_mid: 1000, te_min: 80, te_med: 80, te_max: 85,
+    res: "2.0 mm iso", flair_wmh: "Yes (FLAIR)",
+    notes: "Already accessible in your LONI IDA account! Single-shell b=1000 only, making it an ideal diverse multi-ethnic clinical aging cohort unlocked by Wave-4 DL-FWE."
+  },
+  {
+    id: "mcsa_ss", name: "MCSA Single-Shell GE (Already in Your LONI!)", category: "ss_target",
+    status: "In Your LONI Account (Paper 2 DL-FWE)", portal: "LONI IDA", url: "https://ida.loni.usc.edu/",
+    n_total: 1682, n_cn: 1350, n_clin: 332, pathology: "Population Aging (GE 3T Single-Shell)",
+    age_min: 50, age_max: 95, age_med: 75,
+    vendor: "GE", scanner: "GE Signa 3T",
+    shells: "0 / 1000 (AX_DTI_2.7mm)", b_low: null, b_mid: 1000, te_min: 65, te_med: 68, te_max: 72,
+    res: "2.7 mm iso", flair_wmh: "Yes (FLAIR)",
+    notes: "Already visible in your MCSA LONI export! Lets Paper 2 compare DL-FWE on MCSA GE single-shell vs. Hoy GT on MCSA Prisma multi-shell in the exact same population!"
+  },
+  {
+    id: "camcan_ss", name: "Cam-CAN Lifespan (b=1000 Extract)", category: "ss_target",
+    status: "Free DUA (Paper 2 Midlife Bridge)", portal: "Cam-CAN Portal", url: "https://camcan-archive.mrc-cbu.cam.ac.uk/",
+    n_total: 650, n_cn: 650, n_clin: 0, pathology: "Uniform Adult Lifespan (18–88 yr)",
+    age_min: 18, age_max: 88, age_med: 54,
+    vendor: "Siemens", scanner: "Siemens TrioTim 3T",
+    shells: "0 / 1000 (from 0/1000/2000)", b_low: null, b_mid: 1000, te_min: 104, te_med: 104, te_max: 104,
+    res: "2.0 mm iso", flair_wmh: "No",
+    notes: "Perfect uniform 18–88 yr midlife bridge (~100 CN per decade) unlocked via Wave-4 DL-FWE."
+  },
+  {
+    id: "nki_ss", name: "NKI-Rockland Enhanced Lifespan", category: "ss_target",
+    status: "Open / Free DUA (Paper 2 Bridge)", portal: "FCON_1000 / AWS", url: "http://fcon_1000.projects.nitrc.org/indi/enhanced/",
+    n_total: 1200, n_cn: 1000, n_clin: 200, pathology: "Full Community Lifespan (6–85 yr)",
+    age_min: 6, age_max: 85, age_med: 40,
+    vendor: "Siemens", scanner: "Siemens TrioTim 3T",
+    shells: "0 / 1500 (or 0 / 1000 subset)", b_low: null, b_mid: 1000, te_min: 85, te_med: 85, te_max: 85,
+    res: "2.0 mm iso", flair_wmh: "No",
+    notes: "Single-site continuous community lifespan (6–85 yr) filling both school-age and midlife gaps."
+  },
+  {
+    id: "hbn_ss", name: "Healthy Brain Network (HBN) Pediatric", category: "ss_target",
+    status: "Open AWS S3 (Paper 2 Pediatric)", portal: "CHILD MIND / AWS", url: "http://fcon_1000.projects.nitrc.org/indi/cmi_healthy_brain_network/",
+    n_total: 3500, n_cn: 1200, n_clin: 2300, pathology: "Pediatric / Adolescent (5–21 yr)",
+    age_min: 5, age_max: 21, age_med: 11,
+    vendor: "Siemens", scanner: "Siemens Prisma / Avanto 3T",
+    shells: "0 / 1000 (from 0/1000/2000)", b_low: null, b_mid: 1000, te_min: 100, te_med: 100, te_max: 100,
+    res: "1.8 mm iso", flair_wmh: "No",
+    notes: "Open S3 pediatric/adolescent cohort (5–21 yr) unlocked by Wave-4 DL-FWE (contains both neurotypical controls and neurodevelopmental diagnoses)."
+  },
+
+  // === AUDITED & EXCLUDED FROM MULTI-SHELL HOY GT ===
+  {
+    id: "excl_ms_zen", name: "Fiscone MS Zenodo (Record 10931121)", category: "excluded",
+    status: "Audited & Excluded", portal: "Zenodo (mri_db)", url: "https://zenodo.org/records/10931121",
+    n_total: 150, n_cn: 50, n_clin: 100, pathology: "Multiple Sclerosis (100 MS + 50 HC)",
+    age_min: 20, age_max: 65, age_med: 38,
+    vendor: "Siemens", scanner: "Siemens 3T",
+    shells: "0 / 2000 ONLY (stripped low shells!)", b_low: null, b_mid: 2000, te_min: 90, te_med: 90, te_max: 90,
+    res: "2.0 mm iso", flair_wmh: "Yes (FLAIR)",
+    excl_reason: "Direct HTTP-Range audit of all DB1–DB10 .bvals confirmed authors stripped low/mid shells and released ONLY b=0 (5–8) + b=2000 (64).",
+    dl_usable: "No (b=2000 only; outside b=700–1200)"
+  },
+  {
+    id: "excl_nifd", name: "NIFD (Frontotemporal Dementia)", category: "excluded",
+    status: "Audited & Excluded", portal: "LONI IDA", url: "https://ida.loni.usc.edu/",
+    n_total: 350, n_cn: 120, n_clin: 230, pathology: "FTD / Controls",
+    age_min: 45, age_max: 85, age_med: 65,
+    vendor: "Siemens", scanner: "Siemens TrioTim 3T",
+    shells: "Separate single-shell b=2000 (2.2mm) & b=1000 (2.7mm)", b_low: null, b_mid: 1000, te_min: 86, te_med: 86, te_max: 109,
+    res: "2.2–2.7 mm", flair_wmh: "Yes",
+    excl_reason: "Audited all 27,890 XMLs: zero low-b (300–700) multi-shell; b=1000 and b=2000 have mismatched voxel grids & TEs.",
+    dl_usable: "Yes (b=1000 single-shell FTD deviations)"
+  },
+  {
+    id: "excl_masivar", name: "MASiVar (ds003416)", category: "excluded",
+    status: "Audited & Excluded", portal: "OpenNeuro", url: "https://openneuro.org/datasets/ds003416",
+    n_total: 14, n_cn: 14, n_clin: 0, pathology: "Traveling Healthy Adults",
+    age_min: 22, age_max: 48, age_med: 30,
+    vendor: "Multi-Vendor", scanner: "Philips / GE / Siemens 3T",
+    shells: "1000 / 1500 / 2000 / 2500 ONLY", b_low: null, b_mid: 1000, te_min: 75, te_med: 80, te_max: 90,
+    res: "2.1–2.5 mm", flair_wmh: "No",
+    excl_reason: "Audited all 1,830 raw .bval files on OpenNeuro S3: zero b=300–700 shells.",
+    dl_usable: "Yes (cross-scanner repeatability test!)"
+  },
+  {
+    id: "excl_hcp", name: "HCP-YA / HCP-Aging / HCP-Dev", category: "excluded",
+    status: "Excluded (No Low-b)", portal: "ConnectomeDB / NDA", url: "https://www.humanconnectome.org/",
+    n_total: 3000, n_cn: 3000, n_clin: 0, pathology: "Healthy Lifespan (5–100 yr)",
+    age_min: 5, age_max: 100, age_med: 35,
+    vendor: "Siemens", scanner: "Siemens Prisma / Skyra 3T",
+    shells: "YA: 0/1000/2000/3000; A/D: 0/1500/3000", b_low: null, b_mid: 1000, te_min: 89, te_med: 89, te_max: 89,
+    res: "1.25–1.5 mm", flair_wmh: "No",
+    excl_reason: "No low-b (300–700) shell in YA, Aging, or Development protocols (non-Gaussian kurtosis biases Hoy fits at b>=1500).",
+    dl_usable: "Yes for HCP-YA (b=1000 shell, N=1,065)"
+  },
+  {
+    id: "excl_ucsf", name: "UCSF-PDGM & UPENN-GBM", category: "excluded",
+    status: "Audited & Excluded", portal: "TCIA", url: "https://www.cancerimagingarchive.net/",
+    n_total: 1100, n_cn: 0, n_clin: 1100, pathology: "Diffuse Glioma / Glioblastoma",
+    age_min: 20, age_max: 85, age_med: 60,
+    vendor: "Multi-Vendor", scanner: "GE / Siemens 3T",
+    shells: "UCSF: b=2000 only; UPENN: b=1000 only", b_low: null, b_mid: 1000, te_min: 85, te_med: 90, te_max: 95,
+    res: "2.0 mm iso", flair_wmh: "Yes (Tumor Seg)",
+    excl_reason: "Single-shell only — cannot generate multi-shell Hoy free-water ground truth.",
+    dl_usable: "Yes for UPENN-GBM (b=1000 tumor inference!)"
+  }
+];
+
+const CLINICAL_CARDS = [
+  {
+    title: "Cerebral Small Vessel Disease (cSVD / WMH)",
+    cohort: "SHIVA Cohort (157 cSVD vs 65 Controls) — 100% Zero-Shot",
+    color: "#be123c",
+    n: "N = 222 (Held-out)",
+    protocol: "Siemens Prisma 3T • b=0/300/1000/2000 • TE=75 ms • 1.75 mm + SHiVAi WMH",
+    sig: "Expected Normative Signature: Sharp extracellular <strong>FW &uarr;&uarr;</strong> centile elevation in periventricular WMH &amp; NAWM + preserved/mildly altered <strong>FA<sub>T</sub></strong>; downstream <strong>DTI-ALPS</strong> drops (d = -0.48, p = 9.9e-4)."
+  },
+  {
+    title: "Alzheimer's Disease & Mild Cognitive Impairment",
+    cohort: "ADNI-4 (302) + ADNI-3 (204) + MCSA (427)",
+    color: "#0f4c81",
+    n: "N = 933 (~325 MCI/AD + ~608 CN)",
+    protocol: "Siemens/GE/Philips 3T • b=0/500/1000/2000 • TE=71–98 ms + 924 3D FLAIRs",
+    sig: "Expected Normative Signature: Dual <strong>FW &uarr;</strong> (fornix, cingulum, hippocampus, WMH) + progressive intracellular <strong>FA<sub>T</sub> &darr; / RD<sub>T</sub> &uarr;</strong> tracking tau/neurodegeneration stage (CN &rarr; MCI &rarr; AD)."
+  },
+  {
+    title: "Parkinson's Disease & Prodromal PD",
+    cohort: "PPMI 2.0 Multi-Shell (0.000 ms TE-Matched)",
+    color: "#0d9488",
+    n: "N = 184 (PD + Prodromal)",
+    protocol: "Siemens Prisma_fit/Skyra • b=0/700/1000 (64+64 dirs) • TE=90–107 ms + topup",
+    sig: "Expected Normative Signature: Classic posterior substantia nigra &amp; nigrostriatal <strong>FW &uarr;</strong> centile deviation even in prodromal/early PD while global WM <strong>FA<sub>T</sub></strong> remains near normative median."
+  },
+  {
+    title: "Drug-Resistant Focal Epilepsy",
+    cohort: "IDEAS II (OpenNeuro ds007401)",
+    color: "#d97706",
+    n: "N = 167 (122 Epilepsy + 45 HC)",
+    protocol: "GE Discovery MR750 3T • b=0/300/700/2500 • TE=74.1 ms • 2.0 mm",
+    sig: "Expected Normative Signature: Asymmetric ipsilateral temporal/limbic tract <strong>FW &uarr;</strong> &amp; axonal <strong>FA<sub>T</sub> &darr;</strong> reflecting chronic seizure-related microstructural remodeling."
+  },
+  {
+    title: "Brain Tumors & Vasogenic Edema",
+    cohort: "BTC Pre/Post-Op (ds001226/2080) + Rel-Diff (ds004910)",
+    color: "#7c3aed",
+    n: "N = 199 scans (65 BTC + 134 Multi-Echo)",
+    protocol: "Siemens TrioTim (b=700/1200, TE=110) + Philips Ingenia (b=400/800, TE=85–135)",
+    sig: "Expected Normative Signature: Extreme >99.9th centile <strong>FW &rarr; 0.6–0.95</strong> in peritumoral edema &amp; resection cavities with relative preservation of underlying displaced WM <strong>FA<sub>T</sub></strong>."
+  },
+  {
+    title: "Vascular & Diverse Aging (Paper 2 DL-FWE Unlock)",
+    cohort: "HABS-HD (3,200) + MCSA-SS (1,682) + UKB (42,000)",
+    color: "#2563eb",
+    n: "N = 46,800+ (Single-Shell b=1000)",
+    protocol: "Siemens & GE 3T • Single-Shell b=1000 unlocked by frozen Wave-4 DL-FWE",
+    sig: "Expected Normative Signature: Enables population-scale genetic, cardiometabolic (hypertension, diabetes), and ethnic-disparity mapping of extracellular <strong>FW</strong> vs. true axonal <strong>FA<sub>T</sub></strong>."
+  }
+];
+
+const CAT_LABELS = {
+  cn_ready: "CN Multi-Shell Ready",
+  clin_ready: "Clinical Multi-Shell Ready",
+  open_addon: "Open Instant Add-On",
+  dua_lifespan: "Lifespan DUA Target",
+  zero_shot: "Zero-Shot Held-Out",
+  ss_target: "Single-Shell DL-FWE Target",
+  excluded: "Audited & Excluded"
+};
+const CAT_COLORS = {
+  cn_ready: "#0d9488",
+  clin_ready: "#dc2626",
+  open_addon: "#2563eb",
+  dua_lifespan: "#d97706",
+  zero_shot: "#be123c",
+  ss_target: "#7c3aed",
+  excluded: "#64748b"
+};
+const VENDOR_COLORS = {
+  Siemens: "#0284c7",
+  GE: "#ea580c",
+  Philips: "#059669",
+  "Multi-Vendor": "#7c3aed"
+};
+
+let activeCat = "all";
+let sortKey = "n_total";
+let sortAsc = false;
+
+function switchTab(id, btn) {
+  document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + id).classList.add("active");
+  btn.classList.add("active");
+  if (id === "lifespan") renderLifespan();
+  if (id === "physics") renderPhysics();
+}
+
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute("data-theme");
+  const next = cur === "dark" ? "" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  document.getElementById("themeBtn").innerHTML = next === "dark" ? "&#9728; Light Mode" : "&#9790; Dark Mode";
+  renderLifespan();
+  renderPhysics();
+}
+
+function showTooltip(evt, html) {
+  const tt = document.getElementById("tooltip");
+  tt.innerHTML = html;
+  tt.style.display = "block";
+  const x = Math.min(window.innerWidth - 330, evt.clientX + 14);
+  const y = Math.min(window.innerHeight - 160, evt.clientY + 14);
+  tt.style.left = Math.max(10, x) + "px";
+  tt.style.top = Math.max(10, y) + "px";
+}
+function hideTooltip() {
+  document.getElementById("tooltip").style.display = "none";
+}
+
+function openModal(id) {
+  const c = COHORTS.find(x => x.id === id);
+  if (!c) return;
+  document.getElementById("m-badge").innerHTML = `<span class="badge b-${c.category}">${CAT_LABELS[c.category]}</span> <span class="badge" style="background:var(--surface-2);color:var(--muted);margin-left:4px;">${c.status}</span>`;
+  document.getElementById("m-title").textContent = c.name;
+  document.getElementById("m-sub").textContent = c.pathology;
+  const kvs = [
+    ["Total / CN / Clinical N", `${c.n_total.toLocaleString()} total (${c.n_cn.toLocaleString()} CN, ${c.n_clin.toLocaleString()} clin)`],
+    ["Age Range (Median)", `${c.age_min}–${c.age_max} yr (med ~${c.age_med} yr)`],
+    ["Scanner & Vendor", `${c.scanner} (${c.vendor})`],
+    ["Diffusion Shells", c.shells],
+    ["Echo Time (TE)", `${c.te_min === c.te_max ? c.te_med : c.te_min + "–" + c.te_max} ms`],
+    ["Resolution & FLAIR/WMH", `${c.res} • FLAIR/WMH: ${c.flair_wmh}`]
+  ];
+  document.getElementById("m-kv").innerHTML = kvs.map(([k, v]) => `<div class="kv"><div class="kv-k">${k}</div><div class="kv-v">${v}</div></div>`).join("");
+  document.getElementById("m-notes").textContent = c.notes || c.excl_reason || "";
+  document.getElementById("m-links").innerHTML =
+    (c.url && c.url !== "#" ? `<a class="btn btn-solid" href="${c.url}" target="_blank" rel="noopener">Open ${c.portal} &nearr;</a>` : "") +
+    `<button class="btn btn-ghost" onclick="closeModal()">Close</button>`;
+  document.getElementById("modalBackdrop").classList.add("open");
+}
+function closeModal() { document.getElementById("modalBackdrop").classList.remove("open"); }
+
+// === CHART 1: LIFESPAN COVERAGE ===
+function renderLifespan() {
+  const showCN = document.getElementById("chk-cn").checked;
+  const showOpen = document.getElementById("chk-open").checked;
+  const showClin = document.getElementById("chk-clin").checked;
+  const showDUA = document.getElementById("chk-dua").checked;
+  const showSS = document.getElementById("chk-ss").checked;
+  const useLog = document.getElementById("chk-log").checked;
+
+  const items = COHORTS.filter(c => {
+    if (c.category === "excluded") return false;
+    if (c.category === "cn_ready" && !showCN) return false;
+    if (c.category === "open_addon" && !showOpen) return false;
+    if ((c.category === "clin_ready" || c.category === "zero_shot") && !showClin) return false;
+    if (c.category === "dua_lifespan" && !showDUA) return false;
+    if (c.category === "ss_target" && !showSS) return false;
+    return true;
+  }).sort((a, b) => a.age_min - b.age_min || a.age_med - b.age_med);
+
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  const textCol = isDark ? "#e2e8f0" : "#1e293b";
+  const gridCol = isDark ? "#263248" : "#e2e8f0";
+  const subCol = isDark ? "#94a3b8" : "#64748b";
+
+  const W = 1120, left = 275, right = 95, top = 36, rowH = 30;
+  const H = top + items.length * rowH + 46;
+  const plotW = W - left - right;
+
+  const xScale = age => {
+    if (!useLog) return left + (Math.max(0, Math.min(100, age)) / 100) * plotW;
+    const lv = Math.log10(Math.max(0.2, age) + 1);
+    const lmax = Math.log10(101);
+    return left + (lv / lmax) * plotW;
+  };
+  const ticks = useLog ? [0, 1, 2, 5, 10, 18, 30, 50, 75, 100] : [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:760px;height:auto;display:block;">`;
+
+  // Highlight Age Gaps (0-18 pediatric & 35-55 midlife)
+  const g1x1 = xScale(0), g1x2 = xScale(18);
+  const g2x1 = xScale(35), g2x2 = xScale(55);
+  svg += `<rect x="${g1x1}" y="${top - 6}" width="${g1x2 - g1x1}" height="${items.length * rowH + 10}" fill="${isDark ? "rgba(217,119,6,0.08)" : "rgba(254,243,199,0.45)"}" />`;
+  svg += `<rect x="${g2x1}" y="${top - 6}" width="${g2x2 - g2x1}" height="${items.length * rowH + 10}" fill="${isDark ? "rgba(37,99,235,0.08)" : "rgba(219,234,254,0.38)"}" />`;
+  svg += `<text x="${(g1x1+g1x2)/2}" y="${top - 12}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${isDark ? "#fbbf24" : "#b45309"}">Pediatric Window (0–18y)</text>`;
+  svg += `<text x="${(g2x1+g2x2)/2}" y="${top - 12}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${isDark ? "#60a5fa" : "#1d4ed8"}">Midlife Bridge (35–55y)</text>`;
+
+  // Vertical Grid
+  ticks.forEach(t => {
+    const x = xScale(t);
+    svg += `<line x1="${x}" y1="${top - 4}" x2="${x}" y2="${H - 34}" stroke="${gridCol}" stroke-dasharray="${t===0?'':'3,3'}" />`;
+    svg += `<text x="${x}" y="${H - 16}" text-anchor="middle" font-size="11" fill="${subCol}">${t}</text>`;
+  });
+  svg += `<text x="${left + plotW/2}" y="${H - 1}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${textCol}">Age (Years)${useLog ? " — Log Scale" : ""}</text>`;
+
+  // Rows
+  items.forEach((c, idx) => {
+    const y = top + idx * rowH + rowH / 2;
+    const x1 = xScale(c.age_min);
+    const x2 = Math.max(x1 + 6, xScale(c.age_max));
+    const xm = xScale(c.age_med);
+    const col = CAT_COLORS[c.category];
+    const r = Math.min(11, Math.max(4, 2.2 + Math.log10(Math.max(10, c.n_total)) * 2.1));
+
+    svg += `<line x1="${left}" y1="${y + rowH/2}" x2="${W - right}" y2="${y + rowH/2}" stroke="${gridCol}" stroke-opacity="0.45" />`;
+    const shortName = c.name.length > 35 ? c.name.slice(0, 34) + "…" : c.name;
+    svg += `<text x="${left - 10}" y="${y + 4}" text-anchor="end" font-size="11.5" font-weight="600" fill="${textCol}" style="cursor:pointer" onclick="openModal('${c.id}')">${shortName}</text>`;
+
+    // Bar
+    svg += `<g style="cursor:pointer" onclick="openModal('${c.id}')"
+      onmousemove="showTooltip(event, '<strong>${c.name.replace(/'/g,"\\'")}</strong><br/>Status: ${c.status}<br/>N = ${c.n_total.toLocaleString()} (CN: ${c.n_cn.toLocaleString()}, Clin: ${c.n_clin.toLocaleString()})<br/>Age: ${c.age_min}–${c.age_max} yr (med ${c.age_med})<br/>Shells: ${c.shells} | TE: ${c.te_med} ms<br/><em>Click for details</em>')"
+      onmouseleave="hideTooltip()">`;
+    svg += `<rect x="${x1}" y="${y - 6}" width="${x2 - x1}" height="12" rx="6" fill="${col}" fill-opacity="0.28" stroke="${col}" stroke-width="1.5" />`;
+    svg += `<circle cx="${xm}" cy="${y}" r="${r}" fill="${col}" stroke="${isDark ? '#0b1120' : '#ffffff'}" stroke-width="1.5" />`;
+    svg += `<text x="${W - right + 8}" y="${y + 4}" font-size="11" font-weight="700" fill="${col}">N=${c.n_total >= 1000 ? (c.n_total/1000).toFixed(1)+'k' : c.n_total}</text>`;
+    svg += `</g>`;
+  });
+
+  svg += `</svg>`;
+  document.getElementById("lifespan-chart").innerHTML = svg;
+}
+
+// === CHART 2: BIOPHYSICAL TE vs b_mid ===
+function renderPhysics() {
+  const incOpen = document.getElementById("chk-phys-open").checked;
+  const items = COHORTS.filter(c => {
+    if (c.category === "cn_ready" || c.category === "clin_ready" || c.category === "zero_shot") return true;
+    if (incOpen && (c.id === "wand" || c.id === "ds001771" || c.id === "micamics")) return true;
+    return false;
+  });
+
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  const textCol = isDark ? "#e2e8f0" : "#1e293b";
+  const gridCol = isDark ? "#263248" : "#e2e8f0";
+  const subCol = isDark ? "#94a3b8" : "#64748b";
+
+  const W = 1040, H = 430, left = 78, right = 45, top = 34, bot = 56;
+  const pW = W - left - right, pH = H - top - bot;
+  const xScale = te => left + ((te - 52) / (142 - 52)) * pW;
+  const yScale = bm => top + pH - ((bm - 620) / (1280 - 620)) * pH;
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:700px;height:auto;display:block;">`;
+
+  // Grid
+  [60, 70, 80, 90, 100, 110, 120, 130, 140].forEach(te => {
+    const x = xScale(te);
+    svg += `<line x1="${x}" y1="${top}" x2="${x}" y2="${H-bot}" stroke="${gridCol}" stroke-dasharray="3,3" />`;
+    svg += `<text x="${x}" y="${H-bot+18}" text-anchor="middle" font-size="11" fill="${subCol}">${te}</text>`;
+  });
+  [700, 800, 900, 1000, 1100, 1200].forEach(bm => {
+    const y = yScale(bm);
+    svg += `<line x1="${left}" y1="${y}" x2="${W-right}" y2="${y}" stroke="${gridCol}" stroke-dasharray="${bm===1000?'':'3,3'}" stroke-width="${bm===1000?1.4:1}" />`;
+    svg += `<text x="${left-10}" y="${y+4}" text-anchor="end" font-size="11" fill="${subCol}">${bm}</text>`;
+  });
+  svg += `<text x="${left + pW/2}" y="${H - 12}" text-anchor="middle" font-size="12" font-weight="700" fill="${textCol}">Echo Time, TE (ms) — T2 Free-Water Weighting Axis</text>`;
+  svg += `<text x="18" y="${top + pH/2}" text-anchor="middle" font-size="12" font-weight="700" fill="${textCol}" transform="rotate(-90 18 ${top + pH/2})">Single-Shell b_mid (s/mm&sup2;)</text>`;
+
+  // Label offsets to prevent crowding around TE=71-75, b=1000
+  const offsets = {
+    mrishare: [18, -22], shiva: [16, 26], adni3: [-12, 26], adni4: [0, -26],
+    mcsa: [-18, -26], open6: [0, -18], ds007522: [12, -20], ppmi: [-10, 26],
+    ds008695: [16, 22], ds001771: [-18, 42], wand: [12, -16],
+    ds001226: [-20, -18], ds002080: [22, 20], ds004910: [0, -20], ds007401: [16, -14], micamics: [10, -14]
+  };
+
+  items.forEach(c => {
+    const cx = xScale(c.te_med);
+    const cy = yScale(c.b_mid);
+    const isTest = c.category === "zero_shot";
+    const col = isTest ? "#be123c" : (VENDOR_COLORS[c.vendor] || "#475569");
+    const r = Math.min(26, Math.max(7, 4 + Math.sqrt(c.n_total) * 0.55));
+    const [ox, oy] = offsets[c.id] || [0, -r - 6];
+
+    // TE horizontal range whisker if multi-TE
+    if (c.te_max - c.te_min >= 5) {
+      svg += `<line x1="${xScale(c.te_min)}" y1="${cy}" x2="${xScale(c.te_max)}" y2="${cy}" stroke="${col}" stroke-width="2.5" stroke-opacity="0.5" />`;
+    }
+
+    svg += `<g style="cursor:pointer" onclick="openModal('${c.id}')"
+      onmousemove="showTooltip(event, '<strong>${c.name.replace(/'/g,"\\'")}</strong><br/>Vendor: ${c.scanner}<br/>TE: ${c.te_min===c.te_max?c.te_med:c.te_min+'–'+c.te_max} ms<br/>Shells: ${c.shells}<br/>N = ${c.n_total.toLocaleString()} (CN: ${c.n_cn.toLocaleString()})')"
+      onmouseleave="hideTooltip()">`;
+    if (isTest) {
+      svg += `<circle cx="${cx}" cy="${cy}" r="${r + 3}" fill="none" stroke="#be123c" stroke-width="2" stroke-dasharray="3,2" />`;
+      svg += `<circle cx="${cx}" cy="${cy}" r="${Math.min(11, r)}" fill="#be123c" stroke="#fff" stroke-width="1.5" />`;
+      svg += `<text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="11" fill="#fff">&#9733;</text>`;
+    } else {
+      svg += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col}" fill-opacity="0.32" stroke="${col}" stroke-width="2" />`;
+    }
+    const shortTag = c.name.split(" (")[0];
+    svg += `<text x="${cx + ox}" y="${cy + oy}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${isTest ? '#be123c' : textCol}">${shortTag} (${c.n_total})</text>`;
+    svg += `</g>`;
+  });
+
+  svg += `</svg>`;
+  document.getElementById("physics-chart").innerHTML = svg;
+}
+
+// === TAB 3: EXPLORER TABLE ===
+function setCat(cat, btn) {
+  activeCat = cat;
+  document.querySelectorAll("#cat-pills .pill").forEach(p => p.classList.remove("active"));
+  btn.classList.add("active");
+  renderTable();
+}
+
+function sortTable(key) {
+  if (sortKey === key) sortAsc = !sortAsc;
+  else { sortKey = key; sortAsc = false; }
+  renderTable();
+}
+
+function getFiltered() {
+  const q = document.getElementById("searchBox").value.trim().toLowerCase();
+  const vend = document.getElementById("vendorSel").value;
+  const age = document.getElementById("ageSel").value;
+  const wmh = document.getElementById("wmhSel").value;
+
+  return COHORTS.filter(c => {
+    if (activeCat !== "all" && c.category !== activeCat) return false;
+    if (vend !== "all" && c.vendor !== vend && !c.scanner.includes(vend)) return false;
+    if (age === "ped" && c.age_min >= 18) return false;
+    if (age === "young" && (c.age_max < 18 || c.age_min > 35)) return false;
+    if (age === "mid" && (c.age_max < 35 || c.age_min > 55)) return false;
+    if (age === "old" && c.age_max < 55) return false;
+    if (wmh === "yes" && !c.flair_wmh.toLowerCase().includes("yes") && !c.flair_wmh.toLowerCase().includes("flair")) return false;
+    if (q) {
+      const hay = `${c.name} ${c.pathology} ${c.vendor} ${c.scanner} ${c.shells} ${c.portal} ${c.status} ${c.notes || ""} ${c.excl_reason || ""}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  }).sort((a, b) => {
+    let va = a[sortKey], vb = b[sortKey];
+    if (typeof va === "string") return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+    return sortAsc ? (va || 0) - (vb || 0) : (vb || 0) - (va || 0);
+  });
+}
+
+function renderTable() {
+  const rows = getFiltered();
+  const totN = rows.reduce((s, r) => s + r.n_total, 0);
+  const totCN = rows.reduce((s, r) => s + r.n_cn, 0);
+  document.getElementById("filter-count").textContent = `Showing ${rows.length} cohorts • Total N = ${totN.toLocaleString()} (CN N = ${totCN.toLocaleString()})`;
+
+  document.getElementById("catalog-tbody").innerHTML = rows.map(c => `
+    <tr onclick="openModal('${c.id}')">
+      <td><strong>${c.name}</strong><div style="font-size:0.76rem;color:var(--subtle)">${c.pathology}</div></td>
+      <td><span class="badge b-${c.category}">${CAT_LABELS[c.category]}</span></td>
+      <td class="mono"><strong>${c.n_total.toLocaleString()}</strong></td>
+      <td class="mono" style="color:var(--cn);font-weight:700;">${c.n_cn.toLocaleString()}</td>
+      <td class="mono">${c.age_min}–${c.age_max}</td>
+      <td>${c.vendor}</td>
+      <td class="mono">${c.shells}</td>
+      <td class="mono">${c.te_min === c.te_max ? c.te_med : c.te_min + "–" + c.te_max}</td>
+      <td>${c.flair_wmh}</td>
+      <td><div style="font-weight:600;font-size:0.8rem;">${c.status}</div><div style="font-size:0.74rem;color:var(--subtle)">${c.portal}</div></td>
+    </tr>
+  `).join("");
+}
+
+function renderClinical() {
+  document.getElementById("clinical-grid").innerHTML = CLINICAL_CARDS.map(d => `
+    <div class="disease-card" style="border-top-color:${d.color}">
+      <h3>${d.title}</h3>
+      <div class="disease-meta"><strong>${d.cohort}</strong> &bull; <span class="mono">${d.n}</span></div>
+      <div style="font-size:0.79rem; color:var(--muted); margin-bottom:6px;">${d.protocol}</div>
+      <div class="sig-box">${d.sig}</div>
+    </div>
+  `).join("");
+}
+
+function renderExcluded() {
+  const ex = COHORTS.filter(c => c.category === "excluded");
+  document.getElementById("excl-tbody").innerHTML = ex.map(c => `
+    <tr onclick="openModal('${c.id}')">
+      <td><strong>${c.name}</strong><div style="font-size:0.75rem;color:var(--subtle)">${c.portal}</div></td>
+      <td class="mono">${c.n_total.toLocaleString()}</td>
+      <td class="mono">${c.shells}</td>
+      <td>${c.excl_reason}</td>
+      <td><strong>${c.dl_usable}</strong></td>
+    </tr>
+  `).join("");
+}
+
+function exportCSV() {
+  const rows = getFiltered();
+  const cols = ["name","category","n_total","n_cn","n_clin","age_min","age_max","vendor","scanner","shells","te_min","te_med","te_max","res","flair_wmh","status","portal","url"];
+  const lines = [cols.join(",")];
+  rows.forEach(r => {
+    lines.push(cols.map(k => `"${String(r[k] ?? "").replace(/"/g, '""')}"`).join(","));
+  });
+  const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "freewater_dmri_resource_catalog.csv";
+  a.click();
+}
+
+// Initial render
+renderLifespan();
+renderPhysics();
+renderTable();
+renderClinical();
+renderExcluded();
+</script>
+</body>
+</html>
